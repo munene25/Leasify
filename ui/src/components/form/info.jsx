@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { InfoIcon, CircleX } from "lucide-react";
+import { CircleHelp, CircleX } from "lucide-react";
 import React from "react";
 
 const Info = ({ className = "", text = "", cancelable = false }) => {
@@ -12,8 +12,8 @@ const Info = ({ className = "", text = "", cancelable = false }) => {
 				"flex justify-between items-center w-full px-8 py-4 rounded-md bg-popover text-popover-foreground text-sm font-medium",
 				className,
 			)}>
-			<span className="inline-flex items-center gap-1">
-				<InfoIcon size={12} />
+			<span className="inline-flex items-center gap-2">
+				<CircleHelp size={12} />
 				{text}
 			</span>
 			{cancelable && (
