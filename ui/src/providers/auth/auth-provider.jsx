@@ -5,7 +5,16 @@ import api from "@api/api";
 import { AuthContext } from "@context/auth-context";
 import { clearSessionStamp, markSessionStamp, useSessionKeepAlive } from "@providers/auth/session-refresh";
 
+// Loading page
+const LoadingPage = () => {
+	return (
+		<div className="flex items-center justify-center w-screen h-screen bg-secondary">
+			<FadeLoader size={25} color="var(--color-primary)" />
+		</div>
+	);
+};
 
+//  AuthContext provider
 const AuthProvider = ({ children }) => {
 	const [user, setUser] = React.useState(null);
 	const [loading, setLoading] = React.useState(false);
@@ -35,7 +44,7 @@ const AuthProvider = ({ children }) => {
 		}
 	};
 
-	useEffect(() => {
+	React.useEffect(() => {
 		fetchUser();
 	}, []);
 
@@ -43,18 +52,10 @@ const AuthProvider = ({ children }) => {
 	useSessionKeepAlive(isAuthenticated, markSessionStamp, logoutUser);
 
 	return (
-		<AuthContext.Provider value={{ user, setUser, fetchUser }}>
+		<AuthContext.Provider value={{ user, isAuthenticated, setUser, fetchUser, logoutUser }}>
 			{loading ? <LoadingPage /> : children}
 		</AuthContext.Provider>
 	);
 };
 
 export default AuthProvider;
-
-const LoadingPage = () => {
-	return (
-		<div className="flex items-center justify-center w-screen h-screen bg-secondary">
-			<FadeLoader size={25} color="var(--color-primary)" />
-		</div>
-	);
-};
