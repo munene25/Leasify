@@ -67,7 +67,7 @@
 :root {
   --radius: 0.625rem;
   --background: #ffffff;
-  --foreground: #16211d;
+  --foreground: #07251C;
   --card: #ffffff;
   --card-foreground: #16211d;
   --popover: #dcebec;
@@ -92,7 +92,7 @@
   --sidebar: #07251c;
   --sidebar-foreground: #99a79f;
   --sidebar-primary: #ffffff;
-  --sidebar-primary-foreground: #0e4032;
+  --sidebar-primary-foreground: #07251C;
   --sidebar-accent: #fbeeda;
   --sidebar-accent-foreground: #7a5214;
   --sidebar-border: #e3dfd5cc;
