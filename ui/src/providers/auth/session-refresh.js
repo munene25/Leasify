@@ -6,7 +6,6 @@ We need to watch out for expired sessions. In the case that the user state is po
 */
 import api from "@api/api";
 import { useEffect } from "react";
-import { refreshSession } from "@session-refresh";
 
 const KEY = "session:lastRefresh";
 const INTERVAL = 7 * 24 * 60 * 60 * 1000; // 3 days in ms
