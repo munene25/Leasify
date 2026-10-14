@@ -1,16 +1,21 @@
-import  SmoothScroll  from "@layout/smooth-scroll";
-import Main from "@layout/main-content";
-import Header from "@components/header/header";
+import "lenis/dist/lenis.css";
+import { ReactLenis } from "lenis/react";
+
 import { Toaster } from "@shadcn/ui/sonner";
 
-const Layout = ({ children }) =>  {
+import Main from "@layout/main-content";
+
+import Header from "@components/header/header";
+
+const Layout = ({ children }) => {
 	return (
-      <SmoothScroll>
-         <Toaster/>
+		<>
+			<ReactLenis root options={{ lerp: undefined, duration: 0.8 }} />
+			<Toaster />
 			<Header />
 			<Main>{children}</Main>
-		</SmoothScroll>
+		</>
 	);
-}
+};
 
-export default Layout
+export default Layout;
