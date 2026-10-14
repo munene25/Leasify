@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import logoLight from "@assets/logo/logo-light.svg";
 import MenuItem from "@components/header/menu-item";
 import Button from "@components/button";
-import { LogIn } from "lucide-react";
+import { LogIn, LogInIcon } from "lucide-react";
 
 export default function Header() {
 	const navigate = useNavigate();
@@ -25,19 +25,19 @@ export default function Header() {
 				</nav>
 
 				{/* Sign up sign in */}
-				<div className="flex items-center gap-1">
+				<div className="flex items-center gap-2">
 					{/* Login */}
 					<Button
-						variant="tertiaryAltStyle"
-						className="text-sm text-primary hover:border-b-primary"
+						variant="secondaryAltStyle"
+						className="text-sm"
 						onClick={() => navigate("/login")}>
-						Login
-						<LogIn size={15}/>
+                  Login
+                  <LogIn size={12}/>
 					</Button>
 
 					{/* Signup */}
 					<Button
-						variant="secondaryAltStyle"
+						variant="primaryAltStyle"
 						className="text-sm"
 						onClick={() => navigate("/signup")}>
 						Sign up
