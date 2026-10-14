@@ -1,7 +1,5 @@
 const SupportPage = () => {
-    return (
-        <p> SupportPage</p>
-    )
-}
+	return <p> SupportPage</p>;
+};
 
-export default  SupportPage
+export default SupportPage;

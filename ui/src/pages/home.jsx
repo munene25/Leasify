@@ -1,6 +1,6 @@
 const HomePage = () => {
     return (
-        <p> Hello world</p>
+        <p> HomePage</p>
     )
 }
 

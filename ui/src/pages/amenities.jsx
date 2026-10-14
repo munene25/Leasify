@@ -1,7 +1,5 @@
 const AmenitiesPage = () => {
-    return (
-        <p> AmenitiesPage</p>
-    )
-}
+	return <p> AmenitiesPage</p>;
+};
 
-export default  AmenitiesPage
+export default AmenitiesPage;
