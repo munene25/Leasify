@@ -18,7 +18,7 @@ export default defineConfig({
 			"@layout": path.resolve(import.meta.dirname, "./src/layout"),
 			"@pages": path.resolve(import.meta.dirname, "./src/pages"),
 			"@providers": path.resolve(import.meta.dirname, "./src/providers"),
-			"@styles": path.resolve(import.meta.dirname, "./src/styles"),
+         "@shadcn": path.resolve(import.meta.dirname, "./shadcn"),
 			"@utils": path.resolve(import.meta.dirname, "./src/utils"),
 		},
 	},
