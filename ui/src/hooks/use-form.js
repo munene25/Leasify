@@ -11,7 +11,7 @@ export default function useForm(submitForm, validateForm = () => null) {
       const { name, type, value, checked } = e.target
 		setForm((prev) => ({
 			...prev,
-			[name]: type === "checked" ? checked : value,
+			[name]: type === "checkbox" ? checked : value,
 		}));
 	};
 
