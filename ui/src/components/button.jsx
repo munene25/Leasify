@@ -14,10 +14,10 @@ const buttonVariants = {
 
 	secondaryAltStyle: "bg-foreground/50 text-background hover:bg-foreground/40 active:opacity-70",
 
-	tertiaryStyle: "rounded-none shadow-none border-b-primary text-primary hover:opacity-95",
+	tertiaryStyle: "underline rounded-none shadow-none text-primary hover:opacity-95",
 
 	tertiaryAltStyle:
-		"p-0 bg-transparent rounded-none shadow-none border-b-transparent text-primary-foreground hover:border-b-primary-foreground",
+		"p-0 rounded-none shadow-none text-primary-foreground hover:underline",
 };
 
 const Button = ({

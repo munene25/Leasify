@@ -1,14 +1,15 @@
 import { useNavigate } from "react-router-dom";
+import { LogIn } from "lucide-react";
 
 import logoLight from "@assets/logo/logo-light.svg";
+
 import MenuItem from "@components/header/menu-item";
 import Button from "@components/button";
-import { LogIn, LogInIcon } from "lucide-react";
 
 export default function Header() {
 	const navigate = useNavigate();
 	return (
-		<header className="flex items-center justify-center h-16 bg-primary-foreground position-fix">
+		<header className="fixed flex items-center justify-center h-16 bg-primary-foreground z-1 w-svw">
 			<div className="flex items-center justify-between w-full h-full max-w-7xl">
 				{/* Left-most Logo icon and text */}
 				<figure className="w-fit">
