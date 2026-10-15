@@ -3,13 +3,7 @@ import { Eye, EyeClosed, Lock } from "lucide-react";
 
 import InputField from "@components/form/input-field";
 
-const PasswordField = ({
-	name = "password",
-    label = "Password",
-    placeholder = "Paswword",
-    autoComplete = "",
-    required = false,
-}) => {
+const PasswordField = ({ name = "password", label = "Password", placeholder = "Password", helptext, autoComplete = "", required = false }) => {
 	const [isPassword, setIsPassword] = useState(true);
 
 	return (
@@ -20,6 +14,7 @@ const PasswordField = ({
 				required={required}
 				label={label}
 				autoComplete={autoComplete}
+				helptext={helptext}
 				placeholder={placeholder}>
 				<Lock size={15} />
 				<button

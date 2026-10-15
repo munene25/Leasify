@@ -3,7 +3,7 @@ import { cn } from "cn";
 import { useFormContext } from "@context/form-context";
 import InputError from "@components/form/input-error";
 
-const InputField = ({ name, type, required, children, label = "", autoComplete = "", placeholder = "" }) => {
+const InputField = ({ name, type, required, children, helptext, label = "", autoComplete = "", placeholder = "" }) => {
 	const { form, handleChange, loading, errors } = useFormContext();
 
 	const fieldErrors = errors?.[name] ?? [];
@@ -46,6 +46,7 @@ const InputField = ({ name, type, required, children, label = "", autoComplete =
 					className="flex-1 min-w-0 px-2 py-1 text-sm bg-transparent border-none rounded outline-none focus-within:bg-transparent text-foreground placeholder:text-muted-foreground"
 				/>
 			</div>
+			{helptext && <p className="text-xs font-semibold leading-4 text-secondary-foreground">{helptext}</p>}
 			<InputError errors={fieldErrors} loading={loading} />
 		</div>
 	);
