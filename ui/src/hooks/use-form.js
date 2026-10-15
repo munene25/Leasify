@@ -7,10 +7,11 @@ export default function useForm(submitForm, validateForm = () => null) {
 	const [errors, setErrors] = useState({});
 	const [form, setForm] = useState({});
 
-	const handleChange = (e) => {
+   const handleChange = (e) => {
+      const { name, type, value, checked } = e.target
 		setForm((prev) => ({
 			...prev,
-			[e.target.name]: e.target.value,
+			[name]: type === "checked" ? checked : value,
 		}));
 	};
 
