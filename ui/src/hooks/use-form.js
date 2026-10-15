@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 
 import { parseErrors } from "@api/parse-errors";
 
@@ -16,17 +16,17 @@ export default function useForm(submitForm, validateForm = () => null) {
 
 	const handleSubmit = async (event) => {
 		// Prevent navigation
-        event.preventDefault();
-        setErrors({});
-        
-        // Check Validation
+		event.preventDefault();
+		setErrors({});
+
+		// Check Validation
 		const validationErrors = validateForm(form);
-        if (Object.keys(validationErrors).length > 0) {
+		if (validationErrors && Object.keys(validationErrors).length > 0) {
 			setErrors(validationErrors);
 			return;
 		}
-        
-        // Form is valid so initialize loading
+
+		// Form is valid so initialize loading
 		setLoading(true);
 
 		try {
