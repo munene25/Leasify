@@ -8,6 +8,8 @@ class ContactSerializer(serializers.Serializer):
     full_name = serializers.CharField()
     message = serializers.CharField()
     phone_number = PhoneNumberSerializerField(required=False)
+    
+    # ? Consider using Char field if it's not a full url
     reply_url = serializers.URLField()
 
 class SendMessageSerializer(serializers.Serializer):
