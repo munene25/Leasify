@@ -9,8 +9,8 @@ import Button from "@components/button";
 export default function Header() {
 	const navigate = useNavigate();
 	return (
-		<header className="fixed flex items-center justify-center h-16 bg-primary-foreground z-1 w-svw">
-			<div className="flex items-center justify-between w-full h-full max-w-7xl">
+		<header className="fixed inset-0 flex items-center justify-center h-16 bg-primary-foreground z-1 w-svw">
+			<nav className="flex items-center justify-between w-full h-full max-w-7xl">
 				{/* Left-most Logo icon and text */}
 				<figure className="w-fit">
 					<img src={logoLight} alt="Leasify Logo" className="scale-110" />
@@ -44,7 +44,7 @@ export default function Header() {
 						Sign up
 					</Button>
 				</div>
-			</div>
+			</nav>
 		</header>
 	);
 }
