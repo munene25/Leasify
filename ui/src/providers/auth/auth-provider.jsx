@@ -8,8 +8,8 @@ import { clearSessionStamp, markSessionStamp, useSessionKeepAlive } from "@provi
 // Loading page
 const LoadingPage = () => {
 	return (
-		<div className="flex items-center justify-center w-screen h-screen bg-secondary">
-			<FadeLoader size={25} color="var(--color-primary)" />
+		<div className="flex items-center justify-center h-screen bg-secondary">
+			<FadeLoader loading={true} size={25} color="var(--color-primary-foreground)" />
 		</div>
 	);
 };

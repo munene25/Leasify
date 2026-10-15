@@ -6,8 +6,9 @@ import AuthProvider from "@providers/auth/auth-provider";
 
 import Layout from "@layout/layout";
 import HomePage from "@pages/home";
-import LoginPage from "@pages/login";
-import AmenitiesPage from "@pages/amenities";
+import LoginPage from "@pages/auth/login";
+import SignupPage from "@pages/auth/signup";
+import AuthLayout from "@layout/auth-layout";
 
 function App() {
 	return (
@@ -16,8 +17,10 @@ function App() {
 				<Layout>
 					<Routes>
 						<Route path="/" element={<HomePage />} />
-						<Route path="/login" element={<LoginPage />} />
-						<Route path="/signup" element={<AmenitiesPage />} />
+						<Route element={<AuthLayout />}>
+							<Route path="/login" element={<LoginPage />} />
+							<Route path="/signup" element={<SignupPage />} />
+						</Route>
 						<Route path="/amenities" element={<HomePage />} />
 					</Routes>
 				</Layout>
