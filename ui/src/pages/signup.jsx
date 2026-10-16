@@ -1,0 +1,80 @@
+import { toast } from "sonner";
+import { Mail, User } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
+import api from "@api/api";
+import useForm from "@/hooks/use-form";
+import { useAuthContext } from "@context/auth-context";
+
+import Button from "@components/button";
+import Form from "@components/form/form";
+import FormError from "@components/form/form-error";
+import InputField from "@components/form/input-field";
+import CheckBox from "@components/form/checkbox";
+import PasswordField from "@components/form/password-field";
+
+const SignupPage = () => {
+	const navigate = useNavigate();
+	const { user, fetchUser, loginUser } = useAuthContext();
+
+	const validateForm = (form) => {
+		if (!form?.terms)
+			return {
+				terms: ["Agree to terms and conditions to proceed."],
+				general: ["Agree to terms and conditions to proceed."],
+			};
+	};
+
+	const submitForm = async (form) => {
+		form.unsubscribe_url = "unsubscribe";
+		form.email_verify_url = "email-verify";
+		form.notify = true;
+
+		// Remove terms
+		const { terms, ...formToSubmit } = form;
+		loginUser(formToSubmit)
+		toast(`Welcome ${user.first_name}`);
+		navigate("/");
+	};
+	const { form, handleChange, handleSubmit, loading, errors } = useForm(submitForm, validateForm);
+
+	return (
+      <>
+         <p className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-secondary-foreground">sign up - new tenant</p>
+			<Form form={form} handleChange={handleChange} handleSubmit={handleSubmit} loading={loading} errors={errors} title="Create an account" className="w-1/2">
+				<p className="py-4 text-sm text-secondary-foreground">You may be required to provide more information when making a reservation.</p>
+				<FormError />
+
+				<div className="space-y-4">
+					<div className="flex gap-2">
+						<InputField name="first_name" type="text" label="First name" autoComplete="given-name" required placeholder="Min 2 characters">
+							<User size={16} />
+						</InputField>
+						<InputField name="last_name" type="text" label="Last name" autoComplete="family-name" required placeholder="Min 2 characters">
+							<User size={16} />
+						</InputField>
+					</div>
+					<InputField name="email" type="email" label="Email" autoComplete="email" required placeholder="email@example.com">
+						<Mail size={16} />
+					</InputField>
+					<PasswordField
+						autoComplete="new-password"
+						required
+						helptext="Minimum password length is 6 Characters. Cannot contain only numeric values."
+					/>
+					<CheckBox name="terms" className="my-4 text-xs">
+						I hereby agree to the
+						<Button variant="tertiaryAltStyle" className="pl-1 font-bold text-inherit" onClick={() => navigate("/terms-and-conditions")}>
+							Terms & conditions.
+						</Button>
+					</CheckBox>
+				</div>
+				<Button type="submit" className="w-full my-4" loading={loading}>
+					Create account
+				</Button>
+			</Form>
+		</>
+	);
+};
+
+export default SignupPage;

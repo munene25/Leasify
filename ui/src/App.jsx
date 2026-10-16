@@ -2,12 +2,12 @@ import "@assets/styles/globals.css";
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import AuthProvider from "@providers/auth/auth-provider";
+import AuthProvider from "@providers/auth-provider";
 
 import Layout from "@layout/layout";
 import HomePage from "@pages/home";
-import LoginPage from "@pages/auth/login";
-import SignupPage from "@pages/auth/signup";
+import LoginPage from "@pages/login";
+import SignupPage from "@pages/signup";
 import AuthLayout from "@layout/auth-layout";
 
 function App() {
