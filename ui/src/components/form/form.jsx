@@ -17,7 +17,7 @@ const Form = ({
 			<form className={cn( "px-8 py-4 border rounded-md shadow bg-primary", className, )} onSubmit={handleSubmit}>
 				{/* Title and loader */}
 				<div className="flex items-center justify-between pt-2">
-					<h3 className="capitalize text-primary-foreground">{title}</h3>
+					<h3 className="text-primary-foreground">{title}</h3>
 					<MoonLoader
 						loading={loading}
 						color="var(--color-primary-foreground)"

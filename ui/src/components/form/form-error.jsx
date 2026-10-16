@@ -2,7 +2,7 @@ import { CircleAlert } from "lucide-react";
 
 import { useFormContext } from "@context/form-context";
 
-export function FormError() {
+const FormError = () => {
 	const { errors, loading } = useFormContext();
 
 	if (loading || !errors?.general) return null;
@@ -19,3 +19,5 @@ export function FormError() {
 		</div>
 	);
 }
+
+export default FormError
