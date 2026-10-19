@@ -2,7 +2,7 @@ import { toast } from "sonner";
 import { Mail } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-import api from "@api/api";
+
 import useForm from "@hooks/use-form";
 import { useAuthContext } from "@context/auth-context";
 
@@ -12,13 +12,14 @@ import Form from "@components/form/form";
 import InputField from "@components/form/input-field";
 import FormError from "@components/form/form-error";
 import PasswordField from "@components/form/password-field";
+import GoogleSignIn from "@components/auth/google";
 
 const LoginPage = () => {
 	const navigate = useNavigate();
-	const { user, loginUser } = useAuthContext();
+	const { loginUser } = useAuthContext();
 
 	const submitForm = async (form) => {
-		await loginUser()
+		const user = await loginUser(form)
 		toast.success(`Welcome back ${user.first_name}`);
 		navigate("/");
 	};
@@ -57,9 +58,7 @@ const LoginPage = () => {
 					<p className="text-xs font-medium uppercase text-secondary-foreground">or</p>
 					<hr className="flex-1 border-secondary-foreground" />
 				</div>
-				<Button className="w-full my-4 bg-transparent border-2 hover:bg-transparent text-primary-foreground border-primary-foreground">
-					Sign in with Google
-				</Button>
+				<GoogleSignIn />
 			</Form>
 		</>
 	);
