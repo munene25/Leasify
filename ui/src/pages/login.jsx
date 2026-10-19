@@ -19,8 +19,8 @@ const LoginPage = () => {
 	const { loginUser } = useAuthContext();
 
 	const submitForm = async (form) => {
-		const user = await loginUser(form)
-		toast.success(`Welcome back ${user.first_name}`);
+		const user = await loginUser(form);
+		toast.success(`Signed in as ${user.first_name}  ${user.last_name}`);
 		navigate("/");
 	};
 
