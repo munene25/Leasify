@@ -2,6 +2,7 @@ import { toast } from "sonner";
 import { Mail, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import api from "@api/api";
 import useForm from "@/hooks/use-form";
 import { useAuthContext } from "@context/auth-context";
 
@@ -12,7 +13,6 @@ import InputField from "@components/form/input-field";
 import CheckBox from "@components/form/checkbox";
 import PasswordField from "@components/form/password-field";
 import GoogleSignIn from "@components/auth/google";
-
 
 const SignupPage = () => {
 	const navigate = useNavigate();
@@ -31,18 +31,26 @@ const SignupPage = () => {
 		form.email_verify_url = "email-verify";
 		form.notify = true;
 
-		// Remove terms
-		const { terms, ...formToSubmit } = form;
-		loginUser(formToSubmit)
-		toast(`Welcome ${user.first_name}`);
-		navigate("/");
+		await api.post("users/", form);
+		toast.success("A verification email has been sent to your email adress");
+		const { email, password } = form;
+		await loginUser({ email, password });
+      navigate("/");
 	};
+
 	const { form, handleChange, handleSubmit, loading, errors } = useForm(submitForm, validateForm);
 
 	return (
-      <>
-         <p className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-secondary-foreground">sign up - new tenant</p>
-			<Form form={form} handleChange={handleChange} handleSubmit={handleSubmit} loading={loading} errors={errors} title="Create an account" className="w-1/2">
+		<>
+			<p className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-secondary-foreground">sign up - new tenant</p>
+			<Form
+				form={form}
+				handleChange={handleChange}
+				handleSubmit={handleSubmit}
+				loading={loading}
+				errors={errors}
+				title="Create an account"
+				className="w-1/2">
 				<p className="py-4 text-sm text-secondary-foreground">You may be required to provide more information when making a reservation.</p>
 				<FormError />
 
@@ -72,8 +80,8 @@ const SignupPage = () => {
 				</div>
 				<Button type="submit" className="w-full my-4" loading={loading}>
 					Create account
-            </Button>
-            <div className="flex items-center gap-2 py-4">
+				</Button>
+				<div className="flex items-center gap-2 py-4">
 					<hr className="flex-1 border-secondary-foreground" />
 					<p className="text-xs font-medium uppercase text-secondary-foreground">or</p>
 					<hr className="flex-1 border-secondary-foreground" />
