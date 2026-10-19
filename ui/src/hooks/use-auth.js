@@ -57,7 +57,7 @@ const useAuth = () => {
 	};
 
 
-	return { user, setUser, isAuthenticated, loading, setLoading, clearSession, loginUser, logoutUser, fetchUser, googleLogin };
+	return { user, setUser, isAuthenticated, loading, setLoading, clearSession, loginUser, logoutUser, fetchUser};
 };
 
 const useFetchUser = (fetchUser) => {
