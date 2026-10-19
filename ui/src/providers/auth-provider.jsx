@@ -6,14 +6,14 @@ import { useAuth, useFetchUser } from "@hooks/use-auth";
 
 //  AuthContext provider
 const AuthProvider = ({ children }) => {
-	const { user, setUser, loading, setLoading, isAuthenticated, fetchUser, logoutUser, clearSession, loginUser } = useAuth();
+	const auth = useAuth();
 
-	useFetchUser(fetchUser);
-	useSessionKeepAlive(isAuthenticated, clearSession);
+	useFetchUser(auth.fetchUser);
+	useSessionKeepAlive(auth.isAuthenticated, auth.clearSession);
 
 	return (
-		<AuthContext.Provider value={{ user, setUser, loading, setLoading, isAuthenticated, fetchUser, loginUser, logoutUser }}>
-			{loading ? (
+		<AuthContext.Provider value={auth}>
+			{auth.loading ? (
 				<div className="flex items-center justify-center h-screen bg-secondary">
 					<FadeLoader loading={true} size={25} color="var(--color-primary-foreground)" />
 				</div>
