@@ -1,6 +1,6 @@
 import api from "@api/api";
 import { useCallback, useEffect, useState } from "react";
-import { markSessionTimeStamp, clearSessionTimeStamp } from "@hooks/use-session";
+import { clearSessionTimeStamp, markSessionTimeStamp } from "@hooks/use-session";
 
 const useAuth = () => {
 	const [user, setUser] = useState(null);
@@ -56,14 +56,6 @@ const useAuth = () => {
 		return user;
 	};
 
-	const googleLogin = async (token) => {
-		console.log(token);
-		await api.post("auth/google/login", { token } );
-		markSessionTimeStamp();
-		const user = await fetchUser();
-		console.log("User logged in");
-		return user;
-	};
 
 	return { user, setUser, isAuthenticated, loading, setLoading, clearSession, loginUser, logoutUser, fetchUser, googleLogin };
 };
