@@ -7,6 +7,11 @@ import { defineConfig } from "vite";
 // https://vite.dev/config/
 export default defineConfig({
 	plugins: [react(), tailwindcss()],
+	server: {
+		headers: {
+			"Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+		},
+	},
 	resolve: {
 		alias: {
 			"@": path.resolve(import.meta.dirname, "./src"),
@@ -18,7 +23,7 @@ export default defineConfig({
 			"@layout": path.resolve(import.meta.dirname, "./src/layout"),
 			"@pages": path.resolve(import.meta.dirname, "./src/pages"),
 			"@providers": path.resolve(import.meta.dirname, "./src/providers"),
-         "@shadcn": path.resolve(import.meta.dirname, "./shadcn"),
+			"@shadcn": path.resolve(import.meta.dirname, "./shadcn"),
 			"@utils": path.resolve(import.meta.dirname, "./src/utils"),
 		},
 	},
