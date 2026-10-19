@@ -2,7 +2,6 @@ import { toast } from "sonner";
 import { Mail, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-import api from "@api/api";
 import useForm from "@/hooks/use-form";
 import { useAuthContext } from "@context/auth-context";
 
@@ -12,6 +11,8 @@ import FormError from "@components/form/form-error";
 import InputField from "@components/form/input-field";
 import CheckBox from "@components/form/checkbox";
 import PasswordField from "@components/form/password-field";
+import GoogleSignIn from "@components/auth/google";
+
 
 const SignupPage = () => {
 	const navigate = useNavigate();
@@ -71,7 +72,13 @@ const SignupPage = () => {
 				</div>
 				<Button type="submit" className="w-full my-4" loading={loading}>
 					Create account
-				</Button>
+            </Button>
+            <div className="flex items-center gap-2 py-4">
+					<hr className="flex-1 border-secondary-foreground" />
+					<p className="text-xs font-medium uppercase text-secondary-foreground">or</p>
+					<hr className="flex-1 border-secondary-foreground" />
+				</div>
+				<GoogleSignIn />
 			</Form>
 		</>
 	);
