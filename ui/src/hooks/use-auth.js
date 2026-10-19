@@ -38,7 +38,8 @@ const useAuth = () => {
 		try {
 			const { data } = await api.get("users/me");
 			setUser(data);
-			console.log("User fetched", response.data);
+			console.log("User fetched", data);
+			return data;
 		} catch (error) {
 			clearSession();
 			console.log("Could not fetch user", error);
@@ -48,14 +49,23 @@ const useAuth = () => {
 	}, [clearSession]);
 
 	const loginUser = async (form) => {
-      const { data } = await api.post("auth/login", form);
+		await api.post("auth/login", form);
 		markSessionTimeStamp();
-		await fetchUser();
-      console.log("User logged in");
-      return data
+		const user = await fetchUser();
+		console.log("User logged in");
+		return user;
 	};
 
-	return { user, setUser, isAuthenticated, loading, setLoading, clearSession, loginUser, logoutUser, fetchUser };
+	const googleLogin = async (token) => {
+		console.log(token);
+		await api.post("auth/google/login", { token } );
+		markSessionTimeStamp();
+		const user = await fetchUser();
+		console.log("User logged in");
+		return user;
+	};
+
+	return { user, setUser, isAuthenticated, loading, setLoading, clearSession, loginUser, logoutUser, fetchUser, googleLogin };
 };
 
 const useFetchUser = (fetchUser) => {
