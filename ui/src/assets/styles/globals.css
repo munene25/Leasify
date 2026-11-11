@@ -50,7 +50,7 @@
 /* Layer base for base HTML components */
 @layer base {
 	* {
-		@apply ring-ring/80 border-border outline-ring/50;
+		@apply ring-ring/50 border-border/50 outline-ring/50;
 	}
 	body {
 		@apply transition-colors duration-200;
@@ -92,7 +92,7 @@
 	--card: #ffffff;
 	--card-foreground: #173b32;
 
-	--popover: #dcebec;
+	--popover: #ffffff;
 	--popover-foreground: #173b32;
 
 	/* Brand */
@@ -108,9 +108,9 @@
 	--muted-foreground: #68756e;
 
 	/* Hovered and highlighted elements */
-	--accent: #dcebe8;
-	--accent-foreground: #174d42;
-
+	--accent: #fbeeda;
+   --accent-foreground: #7a5214;
+   
 	/* Feedback */
 	--destructive: #b42318;
 	--destructive-foreground: #ffffff;

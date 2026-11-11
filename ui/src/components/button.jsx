@@ -1,40 +1,22 @@
 import { cn } from "cn";
 
 const buttonVariants = {
-	baseStyle:
-		"inline-flex items-center justify-center gap-2 px-6 py-2 font-medium transition-all duration-100 border border-transparent rounded-md shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-70 disabled:pointer-events-none",
+	base: "inline-flex items-center justify-center gap-2 px-6 py-2 font-medium transition-all duration-100 rounded shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-70 disabled:pointer-events-none",
 
-	primaryStyle:
-		"bg-primary-foreground text-primary hover:bg-primary-foreground/95 active:bg-primary-foreground/70",
+	primary: "bg-primary text-primary-foreground active:bg-primary/80",
+   
+	outline: "bg-transparent ring-2 text-primary active:ring-ring/80",
 
-	primaryAltStyle:
-		"bg-background text-primary-foreground hover:bg-background/95 active:bg-background/70",
+	muted: "bg-muted text-muted-foreground active:bg-muted/80",
 
-	secondaryStyle: "bg-accent text-accent-foreground hover:bg-accent/95 active:bg-accent/70",
+	tertiary: "p-0 underline rounded-none shadow-none text-foreground hover:opacity-95 active:text-foreground/80",
 
-	secondaryAltStyle: "bg-foreground/50 text-background hover:bg-foreground/40 active:opacity-70",
-
-	tertiaryStyle: "underline rounded-none shadow-none text-primary hover:opacity-95",
-
-	tertiaryAltStyle:
-		"p-0 rounded-none shadow-none text-primary-foreground hover:underline",
+	tertiaryAlt: "p-0 rounded-none shadow-none text-foreground hover:underline active:text-foreground/80",
 };
 
-const Button = ({
-	variant = "primaryStyle",
-	className = "",
-	loading = false,
-	type = "button",
-	onClick,
-	children,
-}) => {
-
+const Button = ({ variant = "primary", className = "", loading = false, type = "button", onClick, children }) => {
 	return (
-		<button
-			type={type}
-			disabled={loading}
-			className={cn(buttonVariants.baseStyle, buttonVariants[variant], className)}
-			onClick={onClick}>
+		<button type={type} disabled={loading} className={cn(buttonVariants.base, buttonVariants[variant], className)} onClick={onClick}>
 			{children}
 		</button>
 	);
