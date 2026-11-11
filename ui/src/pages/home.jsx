@@ -1,14 +1,10 @@
-import Bisika from "@assets/images/bisika-image.webp";
-
-import Image from "@components/image";
+import HeroSection from '@components/home/hero-section';
 
 const HomePage = () => {
 	return (
-		<section>
-			<div className="h-148">
-				<Image src={Bisika} className="brightness-30" />
-			</div>
-		</section>
+		<>
+			<HeroSection />
+		</>
 	);
 };
 
