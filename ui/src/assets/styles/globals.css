@@ -50,7 +50,7 @@
 /* Layer base for base HTML components */
 @layer base {
 	* {
-		@apply ring-ring/50 border-border/50 outline-ring/50;
+		@apply ring-ring/50 border-border outline-ring/50;
 	}
 	body {
 		@apply transition-colors duration-200;
