@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { useFormContext } from "@context/form-context";
 
 
-const baseStyle = "text-primary-foreground/80 group-hover:text-primary-foreground";
+const baseStyle = "text-foreground/80 group-hover:text-foreground";
 const errorStyle = "text-destructive group-hover:text-destructive/80";
 
 const CheckBox = ({ name, children, className="" }) => {
@@ -19,7 +19,7 @@ const CheckBox = ({ name, children, className="" }) => {
 			<Check
             strokeWidth="5"
 				size={13}
-				className="transition-all stroke-transparent rounded-xs ring-2 ring-primary-foreground/50 peer-focus-visible:ring-primary-foreground peer-checked:stroke-primary-foreground"
+				className="transition-all stroke-transparent rounded-xs ring-2 ring-foreground/50 peer-focus-visible:ring-foreground peer-checked:stroke-foreground"
 			/>
 			<span
 				className={cn("transition-colors font-medium", {
