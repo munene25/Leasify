@@ -5,7 +5,7 @@ const buttonVariants = {
 
 	primary: "bg-primary text-primary-foreground active:bg-primary/80",
    
-	outline: "bg-transparent ring-2 text-primary active:ring-ring/80",
+	outline: "bg-transparent ring-2 ring-background/60 text-background active:ring-ring/80",
 
 	muted: "bg-muted text-muted-foreground active:bg-muted/80",
 
