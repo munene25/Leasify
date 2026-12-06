@@ -3,22 +3,18 @@ import { cn } from "cn";
 import { useFormContext } from "@context/form-context";
 import InputError from "@components/form/input-error";
 
-const InputField = ({ name, type, required, children, helptext, label = "", autoComplete = "", placeholder = "" }) => {
+const InputField = ({ name, type, required, children, helptext, className="", label = "", autoComplete = "", placeholder = "" }) => {
 	const { form, handleChange, loading, errors } = useFormContext();
 
 	const fieldErrors = errors?.[name] ?? [];
 	const hasError = fieldErrors.length > 0;
 
 	return (
-		<div className={cn("w-full space-y-1")}>
+		<div className={cn("min-w-0 w-full space-y-1", className)}>
 			{/* Label if any*/}
 			<label htmlFor={name} className="block text-sm font-medium text-foreground">
 				{label}
-				{required && (
-					<span className="ml-1 text-destructive" aria-hidden="true">
-						*
-					</span>
-				)}
+				{label && required && <span className="ml-1 text-destructive" aria-hidden="true">*</span>}
 			</label>
 
 			{/* Icon and Field */}
