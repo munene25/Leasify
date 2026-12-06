@@ -9,7 +9,7 @@ const Info = ({ className = "", text = "", cancelable = false }) => {
 	return (
 		<div
 			className={cn(
-				"flex justify-between items-center w-full px-8 py-4 rounded-md bg-popover text-popover-foreground text-sm font-medium",
+				"flex justify-between items-center w-full px-8 py-4 rounded-md bg-secondary text-secondary-foreground text-sm font-medium",
 				className,
 			)}>
 			<span className="inline-flex items-center gap-2">

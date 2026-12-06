@@ -3,8 +3,8 @@ import { twMerge } from "tailwind-merge";
 
 const variants = {
   baseStyle:
-    "flex items-center h-full border-b-4 border-transparent w-fit text-primary hover:border-border",
-  activeStyle: "border-border text-accent",
+    "flex items-center py-3 border-b-4 border-transparent w-fit text-primary-foreground hover:border-border/30",
+  activeStyle: "border-border",
 };
 
 // The menu item has height set to fill. Parent has to set height.

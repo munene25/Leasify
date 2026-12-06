@@ -9,15 +9,15 @@ import Button from "@components/button";
 export default function Header() {
 	const navigate = useNavigate();
 	return (
-		<header className="fixed inset-0 flex items-center justify-center h-16 bg-primary-foreground z-1 w-svw">
-			<nav className="flex items-center justify-between w-full h-full max-w-7xl">
+		<header className="fixed inset-0 flex items-center justify-center h-fit bg-primary z-1 w-svw">
+			<nav className="flex items-center justify-between w-full max-w-7xl">
 				{/* Left-most Logo icon and text */}
 				<figure className="w-fit">
-					<img src={logoLight} alt="Leasify Logo" className="scale-110" />
+					<img src={logoLight} alt="Leasify Logo" />
 				</figure>
 
 				{/* Navlinks Center*/}
-				<nav className="inline-flex h-full gap-2 w-fit">
+				<nav className="inline-flex gap-2 w-fit">
 					<MenuItem text="Home" navigateTo="/" />
 					<MenuItem text="Apartments" navigateTo="/apartments" />
 					<MenuItem text="How-it-works" navigateTo="/flow" />
@@ -29,8 +29,8 @@ export default function Header() {
 				<div className="flex items-center gap-2">
 					{/* Login */}
 					<Button
-						variant="secondaryAltStyle"
-						className="text-sm"
+						variant="muted"
+						className="px-4 text-sm "
 						onClick={() => navigate("/login")}>
                   Login
                   <LogIn size={12}/>
@@ -38,8 +38,8 @@ export default function Header() {
 
 					{/* Signup */}
 					<Button
-						variant="primaryAltStyle"
-						className="text-sm"
+						variant="primary"
+						className="px-4 text-sm shadow-none"
 						onClick={() => navigate("/signup")}>
 						Sign up
 					</Button>
