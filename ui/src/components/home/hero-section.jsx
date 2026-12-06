@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 
 import Bisika from "@assets/images/bisika-image.webp";
-import Image from "@components/image";
+import { Section, Container } from "@components/container";
 import Button from "@components/button";
 import api from "@api/api";
+
 
 const HeroSection = () => {
 	const [minRent, setMinRent] = useState(null);
@@ -27,7 +28,9 @@ const HeroSection = () => {
 					params: { rentable: true },
 				});
 				return data?.count ?? defaultVal;
-			} catch (error) {return defaultVal}
+			} catch (error) {
+				return defaultVal;
+			}
 		};
 
 		setMinRent(fetchMinRent(7500));
@@ -35,13 +38,11 @@ const HeroSection = () => {
 	}, []);
 
 	return (
-		<section className="relative pt-80 section">
-			<div className="absolute inset-0 -z-1">
-				<Image src={Bisika} className="brightness-40"/>
-			</div>
+		<Section className="relative">
+			<img src={Bisika} className="absolute inset-0 object-cover w-full h-full -z-1 brightness-40" alt="Front elevation image of Bisika Apartments" />
 
-			<div className="container max-w-7xl">
-				<div className="max-w-2xl py-8 mx-auto space-y-4">
+			<Container size="narrow">
+				<div className="max-w-2xl py-16 mx-auto space-y-4">
 					<h1 className="text-secondary">Find your next home.</h1>
 					<p className="text-primary-foreground/70">
 						Find available units at Bisika Apartments in Kangaru. Browse, reserve and make booking online. No Agent. No extra Fees. No waiting on
@@ -59,13 +60,13 @@ const HeroSection = () => {
 						<Button variant="primary" className="px-16 py-4">
 							Book Now
 						</Button>
-						<Button variant="muted" className="px-12">
+						<Button variant="outline" className="px-16 py-4">
 							How It Works
 						</Button>
 					</div>
 				</div>
-			</div>
-		</section>
+			</Container>
+		</Section>
 	);
 };
 
