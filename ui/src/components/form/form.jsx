@@ -14,13 +14,13 @@ const Form = ({
 }) => {
 	return (
 		<FormContext.Provider value={{ form, handleChange, loading, errors }}>
-			<form className={cn( "px-8 py-4 border rounded-md shadow bg-primary", className, )} onSubmit={handleSubmit}>
+			<form className={cn( "px-8 py-4 border rounded-md shadow bg-background", className, )} onSubmit={handleSubmit}>
 				{/* Title and loader */}
 				<div className="flex items-center justify-between pt-2">
-					<h3 className="text-primary-foreground">{title}</h3>
+					<h3 className="text-foreground">{title}</h3>
 					<MoonLoader
 						loading={loading}
-						color="var(--color-primary-foreground)"
+						color="var(--color-primary)"
 						speedMultiplier={0.65}
 						size={22}
 					/>
