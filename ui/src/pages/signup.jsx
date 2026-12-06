@@ -35,7 +35,7 @@ const SignupPage = () => {
 		toast.success("A verification email has been sent to your email adress");
 		const { email, password } = form;
 		await loginUser({ email, password });
-      navigate("/");
+		navigate("/");
 	};
 
 	const { form, handleChange, handleSubmit, loading, errors } = useForm(submitForm, validateForm);
@@ -50,12 +50,12 @@ const SignupPage = () => {
 				loading={loading}
 				errors={errors}
 				title="Create an account"
-				className="w-1/2">
-				<p className="py-4 text-sm text-secondary-foreground">You may be required to provide more information when making a reservation.</p>
+				className="w-1/2 rounded-l-none shadow-none rounded-r-md">
+				<p className="py-4 text-sm text-muted-foreground">You may be required to provide more information when making a reservation.</p>
 				<FormError />
 
 				<div className="space-y-4">
-					<div className="flex gap-2">
+					<div className="flex gap-3">
 						<InputField name="first_name" type="text" label="First name" autoComplete="given-name" required placeholder="Min 2 characters">
 							<User size={16} />
 						</InputField>
@@ -73,7 +73,7 @@ const SignupPage = () => {
 					/>
 					<CheckBox name="terms" className="my-4 text-xs">
 						I hereby agree to the
-						<Button variant="tertiaryAltStyle" className="pl-1 font-bold text-inherit" onClick={() => navigate("/terms-and-conditions")}>
+						<Button variant="tertiaryAlt" className="pl-1 font-bold text-inherit" onClick={() => navigate("/terms-and-conditions")}>
 							Terms & conditions.
 						</Button>
 					</CheckBox>

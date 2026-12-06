@@ -2,7 +2,6 @@ import { toast } from "sonner";
 import { Mail } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-
 import useForm from "@hooks/use-form";
 import { useAuthContext } from "@context/auth-context";
 
@@ -28,9 +27,16 @@ const LoginPage = () => {
 
 	return (
 		<>
-			<p className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-secondary-foreground">sign in - returning tenant</p>
-			<Form form={form} handleChange={handleChange} handleSubmit={handleSubmit} loading={loading} errors={errors} title="Welcome back" className="w-1/2">
-				<p className="py-4 text-sm text-secondary-foreground">Sign back in to manage your account and check due dates.</p>
+			<p className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-muted-foreground">sign in - returning tenant</p>
+			<Form
+				form={form}
+				handleChange={handleChange}
+				handleSubmit={handleSubmit}
+				loading={loading}
+				errors={errors}
+				title="Welcome back"
+				className="w-1/2 rounded-l-none shadow-none rounded-r-md">
+				<p className="py-4 text-sm text-muted-foreground">Sign back in to manage your account and check due dates.</p>
 
 				<Info text="Ensure your email is verified before going on." className="mb-2" />
 				<FormError />
@@ -38,12 +44,12 @@ const LoginPage = () => {
 				<div className="space-y-4">
 					<InputField name="email" type="email" label="E-mail" autoComplete="email" required placeholder="email@example.com">
 						<Mail size={16} />
-               </InputField>
-               
+					</InputField>
+
 					<PasswordField autoComplete="current-password" required />
-					
-               <div className="flex justify-end">
-						<Button variant="tertiaryAltStyle" className="text-sm" loading={loading} onClick={() => navigate("passowrd-reset")}>
+
+					<div className="flex justify-end">
+						<Button variant="tertiaryAlt" className="text-sm" loading={loading} onClick={() => navigate("passowrd-reset")}>
 							Forgot your password?
 						</Button>
 					</div>
