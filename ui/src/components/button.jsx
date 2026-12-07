@@ -14,7 +14,7 @@ const buttonVariants = {
 	tertiaryAlt: "p-0 rounded-none shadow-none text-foreground hover:underline active:text-foreground/80",
 };
 
-const Button = ({ variant = "primary", className = "", loading = false, type = "button", onClick, children }) => {
+const Button = ({ variant = "primary", className = "", loading = false, type = "button", onClick, children, ...props }) => {
 	return (
 		<button type={type} disabled={loading} className={cn(buttonVariants.base, buttonVariants[variant], className)} onClick={onClick}>
 			{children}
