@@ -76,7 +76,7 @@
 		@apply w-full py-8 md:py-12 lg:py-16;
 	}
    .inner-container {
-      @apply container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-12 gap-8 items-center justify-center md:gap-12
+      @apply container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-12 gap-4 items-center justify-center md:gap-8 lg:gap-12
    }
 }
 
