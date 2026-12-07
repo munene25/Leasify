@@ -72,9 +72,12 @@
 
 /* Layer componenents  */
 @layer components {
-	.section {
-		@apply flex items-center justify-center py-16 h-fit;
+	.outer-container {
+		@apply w-full py-8 md:py-12 lg:py-16;
 	}
+   .inner-container {
+      @apply container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-12 gap-8 items-center justify-center md:gap-12
+   }
 }
 
 :root {
