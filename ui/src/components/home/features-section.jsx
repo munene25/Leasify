@@ -1,7 +1,6 @@
 import { KeyRound, Wifi, MapPin } from "lucide-react";
 
 import hexPattern from "@assets/hex-pattern.svg";
-import { Section, Container } from "@components/container";
 
 const features = [
 	{
@@ -23,24 +22,24 @@ const features = [
 
 const FeatureSection = () => {
 	return (
-		<Section className="bg-secondary text-secondary-foreground h-fit rounded-b-3xl">
-			<Container className="grid items-center grid-cols-1 lg:grid-cols-3 md:gap-12">
-				<div className="space-y-2 lg:col-span-2">
+		<section className="outer-container bg-secondary text-secondary-foreground h-fit rounded-b-3xl">
+			<article className="inner-container">
+				<div className="space-y-2 col-span-full lg:col-span-8">
 					<h2>Built around student life.</h2>
 					<p>
 						Bisika apartments sits in Kangaru area, 15 min away from Embu University, Bisika Apartments is a home designed to be simple, dependable
 						and make student life feel effortless and lets you focus on what is important.
 					</p>
-					<div className="grid justify-center grid-cols-1 gap-4 md:grid-cols-3 lg:gap-8">
+					<div className="grid grid-cols-2 gap-8 md:grid-cols-3">
 						{features.map(({ icon, title, description }) => (
 							<FeatureHighlights key={title} Icon={icon} title={title} description={description} />
 						))}
 					</div>
 					<div className="py-4"></div>
 				</div>
-				<img src={hexPattern} alt="Abstract pattern" className="hidden w-full lg:block" />
-			</Container>
-		</Section>
+				<img src={hexPattern} alt="Abstract pattern" className="hidden w-full col-span-4 lg:block" />
+			</article>
+		</section>
 	);
 };
 

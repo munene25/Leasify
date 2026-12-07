@@ -13,7 +13,7 @@ const Layout = ({ children }) => {
 			<ReactLenis root options={{ lerp: undefined, duration: 0.8 }} />
 			<Toaster />
 			<Header />
-			<Main className="mt-16">{children}</Main>
+			<Main className="mt-14">{children}</Main>
 		</>
 	);
 };
