@@ -25,7 +25,7 @@ export default function Header() {
 				</nav>
 
 				{/* Sign up sign in */}
-				<div className="flex items-center col-span-3">
+				<div className="flex items-center justify-end col-span-3">
 					{/* Login */}
 					<Button variant="muted" className="px-4 text-sm" onClick={() => navigate("/login")}>
 						Login
