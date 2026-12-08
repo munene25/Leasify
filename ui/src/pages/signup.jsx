@@ -50,7 +50,7 @@ const SignupPage = () => {
 				loading={loading}
 				errors={errors}
 				title="Create an account"
-				className="w-1/2 rounded-l-none shadow-none rounded-r-md">
+				className="rounded-l-none shadow-none rounded-r-md">
 				<p className="py-4 text-sm text-muted-foreground">You may be required to provide more information when making a reservation.</p>
 				<FormError />
 
@@ -82,11 +82,19 @@ const SignupPage = () => {
 					Create account
 				</Button>
 				<div className="flex items-center gap-2 py-4">
-					<hr className="flex-1 border-secondary-foreground" />
+					<hr className="flex-1 border" />
 					<p className="text-xs font-medium uppercase text-secondary-foreground">or</p>
-					<hr className="flex-1 border-secondary-foreground" />
+					<hr className="flex-1 border" />
 				</div>
-				<GoogleSignIn />
+				<div className="flex flex-col gap-4">
+					<GoogleSignIn />
+					<span className="text-sm">
+						Already have an account?{" "}
+						<Button variant="tertiaryAlt" className="text-sm" onClick={() => navigate("/login")}>
+							Sign in
+						</Button>
+					</span>
+				</div>
 			</Form>
 		</>
 	);

@@ -35,7 +35,7 @@ const LoginPage = () => {
 				loading={loading}
 				errors={errors}
 				title="Welcome back"
-				className="w-1/2 rounded-l-none shadow-none rounded-r-md">
+				className="rounded-l-none shadow-none rounded-r-md">
 				<p className="py-4 text-sm text-muted-foreground">Sign back in to manage your account and check due dates.</p>
 
 				<Info text="Ensure your email is verified before going on." className="mb-2" />
@@ -60,11 +60,19 @@ const LoginPage = () => {
 				</Button>
 
 				<div className="flex items-center gap-2 py-4">
-					<hr className="flex-1 border-secondary-foreground" />
+					<hr className="flex-1 border" />
 					<p className="text-xs font-medium uppercase text-secondary-foreground">or</p>
-					<hr className="flex-1 border-secondary-foreground" />
+					<hr className="flex-1 border" />
 				</div>
-				<GoogleSignIn />
+            <div className="flex flex-col gap-4">
+					<GoogleSignIn />
+					<span className="block mx-auto text-sm">
+						Don't have an account?{" "}
+						<Button variant="tertiaryAlt" className="text-sm" onClick={() => navigate("/signup")}>
+							Create an account
+						</Button>
+					</span>
+				</div>
 			</Form>
 		</>
 	);
