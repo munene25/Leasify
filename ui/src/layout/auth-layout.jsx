@@ -9,9 +9,9 @@ const AuthLayout = () => {
 	return (
 		<GoogleProvider>
 			<section className="flex justify-center max-h-screen pt-30">
-				<div className="relative flex justify-between max-w-5xl rounded-md bg-primary h-fit">
-					<div className="flex flex-col justify-between w-1/2 gap-12 p-8">
-						<Logo variant={"light"} />
+				<div className="relative grid max-w-5xl grid-cols-1 rounded-md md:grid-cols-2 bg-primary h-fit">
+					<div className="flex-col justify-between hidden gap-12 p-8 md:flex">
+						<Logo variant={"light"} className="w-fit"/>
 
 						<div className="space-y-4">
 							<h2 className="text-primary-foreground">Your rent, receipts and lease all in one place.</h2>
