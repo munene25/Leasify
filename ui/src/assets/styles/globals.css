@@ -62,6 +62,9 @@
 	h4 {
 		@apply text-xl font-bold;
 	}
+	h5 {
+		@apply text-lg font-bold tracking-widest uppercase;
+	}
 	p {
 		@apply text-base font-normal;
 	}
