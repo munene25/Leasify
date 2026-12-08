@@ -42,7 +42,7 @@ const InputField = ({ name, type, required, children, helptext, className="", la
 					className="flex-1 min-w-0 px-2 py-1 text-sm bg-transparent border-none rounded outline-none focus-within:bg-transparent text-foreground placeholder:text-muted-foreground"
 				/>
 			</div>
-			{helptext && <p className="text-xs font-semibold leading-4 text-secondary-foreground">{helptext}</p>}
+			{helptext && <p className="text-xs font-semibold leading-4 text-muted-foreground">{helptext}</p>}
 			<InputError errors={fieldErrors} loading={loading} />
 		</div>
 	);
