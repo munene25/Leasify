@@ -27,7 +27,7 @@ const LoginPage = () => {
 
 	return (
 		<>
-			<p className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-muted-foreground">sign in - returning tenant</p>
+			<h5 className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-muted-foreground">sign in - returning tenant</h5>
 			<Form
 				form={form}
 				handleChange={handleChange}

@@ -42,7 +42,7 @@ const SignupPage = () => {
 
 	return (
 		<>
-			<p className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-secondary-foreground">sign up - new tenant</p>
+			<h5 className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-muted-foreground">sign up - new tenant</h5>
 			<Form
 				form={form}
 				handleChange={handleChange}
