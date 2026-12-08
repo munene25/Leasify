@@ -11,22 +11,19 @@ const GoogleSignIn = () => {
 	const handleSuccess = async (token) => {
 		await api.post("auth/google/login", { token });
 		markSessionTimeStamp();
-      const user = await fetchUser();
-      console.log("Google authentication successful")
+		const user = await fetchUser();
+		console.log("Google authentication successful");
 		toast.success(`Signed in as ${user.first_name} ${user.last_name}`);
 		return user;
-   };
-   
-   const handleError = (error) => {
-      //? SHould add link to support ?
-      toast.error("Authentication Failed")
-      console.log(error ?? "No response")
-   }
+	};
 
+	const handleError = (error) => {
+		//? SHould add link to support ?
+		toast.error("Authentication Failed");
+		console.log(error ?? "No response");
+	};
 
-	return (
-		<GoogleLogin onSuccess={handleSuccess} onError={handleError} theme="dark" size="large" />
-	);
+	return <GoogleLogin onSuccess={handleSuccess} onError={handleError} theme="outline" size="large" />;
 };
 
 export default GoogleSignIn;
