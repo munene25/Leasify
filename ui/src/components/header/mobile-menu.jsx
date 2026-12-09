@@ -18,7 +18,7 @@ const MobileMenu = () => {
 	};
 
 	return (
-		<div className="col-span-4 justify-self-end">
+		<div className="justify-self-end">
 			<div
 				aria-hidden="true"
 				className={`fixed inset-0 top-14 -z-1 backdrop-blur-sm transition-opacity duration-200 ${isOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
@@ -27,7 +27,7 @@ const MobileMenu = () => {
 			<Button
 				type="button"
 				variant="primary"
-				className="relative z-10 shadow-none"
+				className="relative z-10 px-0 bg-transparent shadow-none"
 				aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
 				aria-expanded={isOpen}
 				aria-controls="mobile-navigation"

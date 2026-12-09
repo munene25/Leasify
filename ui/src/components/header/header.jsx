@@ -10,13 +10,15 @@ import Button from "@components/button";
 export default function Header() {
 	const navigate = useNavigate();
 	return (
-		<header className="fixed inset-0 flex items-center justify-center h-fit bg-primary z-1 w-svw">
-			<div className="hidden inner-container lg:grid">
+		<header className="fixed inset-0 h-14 bg-primary z-1 w-svw">
+			<div className="h-full grid-cols-4 inner-container lg:grid-cols-12">
 				{/* Left-most Logo icon and text */}
-				<img src={logoLight} alt="Leasify Logo" className="col-span-2" />
+				<figure onClick={() => navigate("/")} className="col-span-2 cursor-pointer">
+					<img src={logoLight} alt="Leasify Logo" className="object-cover py-4 shrink-0" />
+				</figure>
 
 				{/* Navlinks Center*/}
-				<nav className="inline-flex *:px-2 col-span-7">
+				<nav className="hidden lg:inline-flex *:px-2 col-span-7">
 					<MenuItem text="Home" navigateTo="/" />
 					<MenuItem text="Apartments" navigateTo="/apartments" />
 					<MenuItem text="How-it-works" navigateTo="/flow" />
@@ -25,7 +27,7 @@ export default function Header() {
 				</nav>
 
 				{/* Sign up sign in */}
-				<div className="flex items-center justify-end col-span-3">
+				<div className="items-center hidden justify-self-end lg:col-span-3 lg:flex">
 					{/* Login */}
 					<Button variant="muted" className="px-4 text-sm" onClick={() => navigate("/login")}>
 						Login
@@ -37,10 +39,9 @@ export default function Header() {
 						Sign up
 					</Button>
 				</div>
-			</div>
-			<div className="inner-container lg:hidden h-14">
-				<img src={logoLight} alt="Leasify Logo" className="col-span-8"/>
-				<MobileMenu/>
+				<div className="col-span-2 lg:hidden justify-self-end">
+					<MobileMenu />
+				</div>
 			</div>
 		</header>
 	);
