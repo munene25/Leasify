@@ -2,8 +2,8 @@ import Button from "@components/button";
 import { ChevronRight } from "lucide-react";
 import { cn } from "cn";
 
-const image1 = "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1373&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
-const image2 = "https://images.unsplash.com/photo-1578088085518-738839b57548?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
+const miniatureHouseImage = "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1373&auto=format";
+const houseKeysImage = "https://images.unsplash.com/photo-1578088085518-738839b57548?q=80&w=1170&auto=format";
 
 const PlatformFeatureSection = () => {
 	return (
@@ -20,18 +20,18 @@ const PlatformFeatureSection = () => {
 					</hgroup>
 				</header>
 
-				<ImageWithText
-					image={image1}
+				<FeatureRow
+					image={miniatureHouseImage}
 					alt="Smiling young woman holding retro camera"
 					headline="Direct, simple transparent."
 					text="No agents, no middlemen, and no extra agency fees standing between you and your new home."
 				/>
-				<ImageWithText
-					image={image2}
-					alt="Smiling young woman holding retro camera"
-					headline="Direct, simple transparent."
+				<FeatureRow
+					image={houseKeysImage}
+					alt="Picture of house keys laid ontop of an open book"
+					headline="Reserve without the hassle."
+					text="You can now reserve an apartment without making a payment upfront. Secure your unit first, then sort out payment at your convenience."
 					reverse
-					text="No agents, no middlemen, and no extra agency fees standing between you and your new home."
 				/>
 			</article>
 		</section>
@@ -40,21 +40,15 @@ const PlatformFeatureSection = () => {
 
 export default PlatformFeatureSection;
 
-const ImageWithText = ({ image, alt, headline, text, reverse }) => {
+const FeatureRow = ({ image, alt, headline, text, reverse }) => {
 	return (
-		<div className="grid items-center grid-cols-5 gap-x-8 gap-y-8 md:justify-items-end col-span-full" dir={reverse ? "rtl" : "ltr"}>
-			<div className={cn("space-y-2 col-span-full md:col-span-2", { "md:text-left": reverse }, { "md:text-right": !reverse })} dir="ltr">
+		<div className="grid items-center grid-cols-2 group gap-x-4 gap-y-8 col-span-full justify-items-end" dir={reverse ? "rtl" : "ltr"}>
+			<div className={cn("space-y-2 col-span-full md:col-span-1", { "md:text-left": reverse }, { "md:text-right": !reverse })} dir="ltr">
 				<h3>{headline}</h3>
 				<p className="text-muted-foreground">{text}</p>
 			</div>
-			<div className="flex md:h-80 xl:h-92 col-span-full md:col-span-3">
-				<div className="md:flex hidden *:w-3 *:h-full">
-					<div className="rounded-l-lg shadow-md scale-y-80 bg-background/80" />
-					<div className="rounded-l-lg shadow-md scale-y-85 bg-background/70" />
-					<div className="scale-y-90 rounded-l-lg shadow-md bg-background/60" />
-					<div className="scale-y-95 rounded-l-lg shadow-md bg-background/50" />
-				</div>
-				<img src={image} alt={alt} className="object-cover rounded-lg shadow-md aspect-4/3" />
+			<div className="relative flex overflow-hidden rounded-lg isolate md:h-80 xl:h-92 col-span-full md:col-span-1">
+				<img src={image} alt={alt} className="w-full transition-transform duration-500 bject-cover aspect-4/3 group-hover:scale-105" />
 			</div>
 		</div>
 	);
