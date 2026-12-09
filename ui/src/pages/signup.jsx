@@ -42,7 +42,7 @@ const SignupPage = () => {
 
 	return (
 		<>
-			<h5 className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-muted-foreground">sign up - new tenant</h5>
+			<h5 className="absolute text-sm font-bold tracking-widest uppercase left-8 -top-8 text-muted-foreground">sign up - new tenant</h5>
 			<Form
 				form={form}
 				handleChange={handleChange}
@@ -50,7 +50,7 @@ const SignupPage = () => {
 				loading={loading}
 				errors={errors}
 				title="Create an account"
-				className="rounded-l-none shadow-none rounded-r-md">
+				className="mx-auto rounded-md shadow-none lg:rounded-l-none w-fit lg:rounded-r-md">
 				<p className="py-4 text-sm text-muted-foreground">You may be required to provide more information when making a reservation.</p>
 				<FormError />
 
@@ -86,7 +86,7 @@ const SignupPage = () => {
 					<p className="text-xs font-medium uppercase text-secondary-foreground">or</p>
 					<hr className="flex-1 border" />
 				</div>
-				<div className="flex flex-col gap-4">
+				<div className="flex flex-col items-center gap-4">
 					<GoogleSignIn />
 					<span className="text-sm">
 						Already have an account?{" "}

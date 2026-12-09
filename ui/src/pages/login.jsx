@@ -27,7 +27,7 @@ const LoginPage = () => {
 
 	return (
 		<>
-			<h5 className="absolute text-sm font-bold tracking-widest uppercase -top-8 text-muted-foreground">sign in - returning tenant</h5>
+			<h5 className="absolute text-sm font-bold tracking-widest uppercase left-8 -top-8 text-muted-foreground">sign in - returning tenant</h5>
 			<Form
 				form={form}
 				handleChange={handleChange}
@@ -35,7 +35,7 @@ const LoginPage = () => {
 				loading={loading}
 				errors={errors}
 				title="Welcome back"
-				className="rounded-l-none shadow-none rounded-r-md">
+				className="w-full mx-auto rounded-md shadow-none lg:rounded-l-none lg:rounded-r-md">
 				<p className="py-4 text-sm text-muted-foreground">Sign back in to manage your account and check due dates.</p>
 
 				<Info text="Ensure your email is verified before going on." className="mb-2" />
@@ -64,9 +64,9 @@ const LoginPage = () => {
 					<p className="text-xs font-medium uppercase text-secondary-foreground">or</p>
 					<hr className="flex-1 border" />
 				</div>
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col items-center gap-4">
 					<GoogleSignIn />
-					<span className="block mx-auto text-sm">
+					<span className="text-sm">
 						Don't have an account?{" "}
 						<Button variant="tertiaryAlt" className="text-sm" onClick={() => navigate("/signup")}>
 							Create an account
