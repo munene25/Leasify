@@ -16,7 +16,7 @@ const buttonVariants = {
 
 const Button = ({ variant = "primary", className = "", loading = false, type = "button", onClick, children, ...props }) => {
 	return (
-		<button type={type} disabled={loading} className={cn(buttonVariants.base, buttonVariants[variant], className)} onClick={onClick}>
+      <button type={type} disabled={loading} {...props} className={cn(buttonVariants.base, buttonVariants[variant], className)} onClick={onClick}>
 			{children}
 		</button>
 	);
