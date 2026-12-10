@@ -11,9 +11,9 @@ export default function Header() {
 	const navigate = useNavigate();
 	return (
 		<header className="fixed inset-0 h-14 bg-primary z-1 w-svw">
-			<div className="h-full grid-cols-4 inner-container lg:grid-cols-12">
+			<div className="h-full inner-container">
 				{/* Left-most Logo icon and text */}
-				<figure onClick={() => navigate("/")} className="col-span-2 cursor-pointer">
+				<figure onClick={() => navigate("/")} className="col-span-6 cursor-pointer lg:col-span-2">
 					<img src={logoLight} alt="Leasify Logo" className="object-cover py-4 shrink-0" />
 				</figure>
 
@@ -39,7 +39,7 @@ export default function Header() {
 						Sign up
 					</Button>
 				</div>
-				<div className="col-span-2 lg:hidden justify-self-end">
+				<div className="self-center col-span-6 lg:hidden justify-self-end">
 					<MobileMenu />
 				</div>
 			</div>
