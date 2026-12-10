@@ -8,7 +8,7 @@ const houseKeysImage = "https://images.unsplash.com/photo-1578088085518-738839b5
 const PlatformFeatureSection = () => {
 	return (
 		<section className="outer-container bg-card">
-			<article className="grid-cols-1 inner-container md:grid-cols-12">
+			<article className="inner-container">
 				<header className="space-y-2 col-span-full">
 					<h5 className="text-accent-foreground">Why our platform?</h5>
 					<hr />
@@ -47,7 +47,7 @@ const FeatureRow = ({ image, alt, headline, text, reverse }) => {
 				<h3>{headline}</h3>
 				<p className="text-muted-foreground">{text}</p>
 			</div>
-			<div className="relative flex overflow-hidden rounded-lg isolate md:h-80 xl:h-92 col-span-full md:col-span-1">
+			<div className="relative flex overflow-hidden rounded-lg isolate md:h-72 xl:h-92 col-span-full md:col-span-1">
 				<img src={image} alt={alt} className="w-full transition-transform duration-500 bject-cover aspect-4/3 group-hover:scale-105" />
 			</div>
 		</div>

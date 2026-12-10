@@ -46,19 +46,19 @@ const BookingFlow = () => {
 
 	return (
 		<section className="outer-container">
-			<section className="relative grid-cols-1 justify-items-center inner-container lg:grid-cols-12">
-				<header className="max-w-3xl text-center col-span-full">
-					<h5 className="text-accent-foreground">What you need to do</h5>
+			<section className="relative inner-container">
+				<header className="self-center space-y-2 text-center col-span-full">
+					<h3 className="capitalize text-accent-foreground">What you need to do</h3>
 					<p className="text-muted-foreground">From browsing to moving in, we've made finding and booking your next home simple.</p>
             </header>
-            
-				<div className="lg:col-span-7">
+            {/* Step section */}
+				<div className="col-span-full lg:col-span-7">
 					{steps.map((step, index) => (
 						<Step key={index} {...step} />
 					))}
 				</div>
-
-				<div className="sticky self-start max-w-xl px-8 py-16 space-y-4 rounded-lg lg:col-span-5 top-24 bg-secondary text-secondary-foreground">
+            {/* Sticky box */}
+				<div className="sticky self-start max-w-xl px-8 py-16 space-y-4 rounded-lg shadow-lg justify-self-center col-span-full lg:col-span-5 lg:top-24 bg-secondary text-secondary-foreground">
 					<h2>
 						Make a booking in just <span className="text-secondary-foreground/80">10 minutes!</span>
 					</h2>
