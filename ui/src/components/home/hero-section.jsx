@@ -55,10 +55,10 @@ const HeroSection = () => {
 					</div>
 
 					<div className="flex justify-start gap-4">
-						<Button variant="primary" className="px-16 py-4">
+						<Button variant="primary" className="px-12 py-3">
 							Book Now
 						</Button>
-						<Button variant="outline" className="px-16 py-4">
+						<Button variant="outline" className="px-12 py-3">
 							How It Works
 						</Button>
 					</div>
