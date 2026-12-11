@@ -10,11 +10,11 @@ import Button from "@components/button";
 export default function Header() {
 	const navigate = useNavigate();
 	return (
-		<header className="fixed inset-0 h-14 bg-primary z-1 w-svw">
+		<header className="sticky top-0 w-full h-16 bg-primary z-1">
 			<div className="h-full inner-container">
 				{/* Left-most Logo icon and text */}
-				<figure onClick={() => navigate("/")} className="col-span-6 cursor-pointer lg:col-span-2">
-					<img src={logoLight} alt="Leasify Logo" className="object-cover py-4 shrink-0" />
+				<figure onClick={() => navigate("/")} className="self-center col-span-6 cursor-pointer justify-self-start lg:col-span-2">
+					<img src={logoLight} alt="Leasify Logo" className="object-cover shrink-0" />
 				</figure>
 
 				{/* Navlinks Center*/}

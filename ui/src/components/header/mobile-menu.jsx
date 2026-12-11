@@ -39,7 +39,7 @@ const MobileMenu = () => {
 				aria-label="Mobile navigation"
 				aria-hidden={!isOpen}
 				className={cn({
-					"absolute inset-x-0 top-full z-15 rounded-b bg-primary p-4 shadow-lg duration-200 ease-out": true,
+					"absolute inset-x-0 top-full z-15 rounded-b bg-primary p-4 shadow-md duration-200 ease-in-out": true,
 					"translate-y-0 opacity-100": isOpen,
 					"pointer-events-none -translate-y-5 opacity-0": !isOpen,
 				})}>
