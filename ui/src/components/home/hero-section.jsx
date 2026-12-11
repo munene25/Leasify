@@ -42,8 +42,8 @@ const HeroSection = () => {
 
 			<div className="inner-container">
 				<div className="max-w-2xl py-16 space-y-4 col-span-full">
-					<h1 className="text-secondary">Find your next home.</h1>
-					<p className="text-primary-foreground/70">
+					<h1 className="text-primary-foreground">Find your next home.</h1>
+					<p className="text-primary-foreground/80">
 						Find available units at Bisika Apartments in Kangaru. Browse, reserve and make booking online. No Agent. No extra Fees. No waiting on
 						Landlord to call back
 					</p>
