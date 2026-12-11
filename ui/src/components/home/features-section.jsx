@@ -24,12 +24,14 @@ const FeatureSection = () => {
 	return (
 		<section className="outer-container bg-secondary text-secondary-foreground h-fit rounded-b-3xl">
 			<article className="inner-container">
-				<div className="space-y-2 col-span-full lg:col-span-8">
-					<h2>Built around student life.</h2>
-					<p>
-						Bisika apartments sits in Kangaru area, 15 min away from Embu University, Bisika Apartments is a home designed to be simple, dependable
-						and make student life feel effortless and lets you focus on what is important.
-					</p>
+				<div className="space-y-8 lg:space-y-12 col-span-full lg:col-span-8">
+					<div className="space-y-2">
+						<h2>Built around student life.</h2>
+						<p>
+							Bisika apartments sits in Kangaru area, 15 min away from Embu University, Bisika Apartments is a home designed to be simple, dependable
+							and make student life feel effortless and lets you focus on what is important.
+						</p>
+					</div>
 					<div className="grid grid-cols-2 gap-8 md:grid-cols-3">
 						{features.map(({ icon, title, description }) => (
 							<FeatureHighlights key={title} Icon={icon} title={title} description={description} />
@@ -46,8 +48,8 @@ const FeatureSection = () => {
 const FeatureHighlights = ({ Icon, title, description }) => {
 	return (
 		<div className="space-y-2">
-			<div className="flex items-center gap-1">
-				<Icon className="size-4 text-primary shrink-0" />
+			<div className="flex items-center gap-2.5">
+				<Icon className="size-5 text-primary shrink-0" />
 				<h4 className="font-semibold text-foreground whitespace-nowrap">{title}</h4>
 			</div>
 
