@@ -4,6 +4,7 @@ import BookingFlow from "@components/home/booking-flow-section";
 import PlatformFeatureSection from '@components/home/platform-feature-section';
 import CallToAction from '@components/cta';
 import Footer from "@components/footer";
+import FeatureCardSection from '@components/home/feature-card-section';
 
 const HomePage = () => {
 	return (
@@ -12,6 +13,7 @@ const HomePage = () => {
          <FeatureSection />
          <BookingFlow />
          <PlatformFeatureSection />
+         <FeatureCardSection />
          <CallToAction />
          <Footer />
 		</>
