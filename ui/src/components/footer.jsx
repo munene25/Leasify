@@ -7,7 +7,7 @@ import Logo from "@components/logo";
 const Footer = () => {
 	return (
 		<footer className="relative isolate outer-container bg-accent">
-			<div className="items-start py-12 inner-container gap-y-16">
+			<div className="items-start py-4 inner-container gap-y-16">
 				{/* Branding */}
 				<div className="grid grid-cols-4 col-span-full lg:col-span-6 gap-y-4">
 					<Logo variant="dark" className="col-span-full"></Logo>
@@ -18,20 +18,20 @@ const Footer = () => {
 						<p>Kenya.</p>
 					</div>
 					<div className="flex gap-12 col-span-full">
-						<tag>
+						<div>
 							<h4 className="text-sm uppercase">Phone</h4>
 							<div className="inline-flex items-center gap-1.5">
 								<Phone size={15} />
 								<FooterLink href="tel:+254110110110" text="+254 110 110 110" />
 							</div>
-						</tag>
-						<tag>
+						</div>
+						<div>
 							<h4 className="text-sm uppercase">Email</h4>
 							<div className="inline-flex items-center gap-1.5">
-								<Mail size={15}  />
+								<Mail size={15} />
 								<FooterLink href="mailto:support@leasify.com" text="support@Leasify.com" />
 							</div>
-						</tag>
+						</div>
 					</div>
 				</div>
 				{/* Quick Links */}
