@@ -3,7 +3,7 @@ import { ReactLenis } from "lenis/react";
 
 import { Toaster } from "@shadcn/ui/sonner";
 
-import Main from "@layout/main-content";
+import MainContent from "@layout/main-content";
 
 import Header from "@components/header/header";
 
@@ -13,7 +13,7 @@ const Layout = ({ children }) => {
 			<ReactLenis root options={{ lerp: undefined, duration: 0.8 }} />
 			<Toaster />
 			<Header />
-			<Main className="mt-14">{children}</Main>
+			<MainContent>{children}</MainContent>
 		</>
 	);
 };

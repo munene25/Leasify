@@ -1,3 +1,5 @@
-export default function Main({ children, className = "" }) {
-	return <main className={className}>{children}</main>;
-}
+const MainContent = ({ children }) => {
+	return <main>{children}</main>;
+};
+
+export default MainContent
